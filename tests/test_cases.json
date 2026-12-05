@@ -1,0 +1,210 @@
+{
+  "_catatan": "Harapan dihitung manual dari aturan di rules.json (min untuk premis, x CF pakar, kombinasi CF1 + CF2 x (1 - CF1)). Persentase dibulatkan 2 desimal.",
+  "kasus": [
+    {
+      "id": "U1",
+      "nama": "Skenario A - Injektor/bahan bakar",
+      "masukan": {
+        "G03": 0.8,
+        "G04": 0.8,
+        "G06": 0.8,
+        "G08": 0.6
+      },
+      "harapan_kesimpulan": {
+        "K01": 38.4,
+        "K07": 36.0
+      },
+      "harapan_fakta_antara": {
+        "F01": 48.0
+      }
+    },
+    {
+      "id": "U2",
+      "nama": "Skenario B - Sensor/kelistrikan kontrol",
+      "masukan": {
+        "G09": 1.0,
+        "G05": 0.8,
+        "G03": 0.6,
+        "G06": 0.6,
+        "G08": 0.6
+      },
+      "harapan_kesimpulan": {
+        "K05": 76.3
+      },
+      "harapan_fakta_antara": {
+        "F03": 48.0
+      }
+    },
+    {
+      "id": "U3",
+      "nama": "Skenario C - Aki/sistem pengisian",
+      "masukan": {
+        "G01": 0.8,
+        "G12": 0.8,
+        "G15": 0.6
+      },
+      "harapan_kesimpulan": {
+        "K04": 67.97
+      },
+      "harapan_fakta_antara": {
+        "F02": 48.0
+      }
+    },
+    {
+      "id": "U4",
+      "nama": "Skenario D - Sistem pendingin",
+      "masukan": {
+        "G13": 0.8,
+        "G04": 0.8
+      },
+      "harapan_kesimpulan": {
+        "K09": 48.0
+      },
+      "harapan_fakta_antara": {}
+    },
+    {
+      "id": "U5",
+      "nama": "Skenario E - Pompa bahan bakar",
+      "masukan": {
+        "G11": 0.8,
+        "G01": 0.8
+      },
+      "harapan_kesimpulan": {
+        "K02": 38.4
+      },
+      "harapan_fakta_antara": {
+        "F01": 48.0
+      }
+    },
+    {
+      "id": "U6",
+      "nama": "Sensitivitas CF: Skenario A dengan semua CF = 1.0",
+      "masukan": {
+        "G03": 1.0,
+        "G04": 1.0,
+        "G06": 1.0,
+        "G08": 1.0
+      },
+      "harapan_kesimpulan": {
+        "K01": 48.0,
+        "K07": 60.0
+      },
+      "harapan_fakta_antara": {
+        "F01": 60.0
+      }
+    },
+    {
+      "id": "U7",
+      "nama": "Rantai bertingkat dari satu gejala (G19)",
+      "masukan": {
+        "G19": 1.0
+      },
+      "harapan_kesimpulan": {
+        "K02": 36.0
+      },
+      "harapan_fakta_antara": {
+        "F01": 60.0
+      }
+    },
+    {
+      "id": "U8",
+      "nama": "Cakupan K03 - Busi",
+      "masukan": {
+        "G01": 0.8,
+        "G04": 0.8,
+        "G07": 0.8,
+        "G08": 0.8
+      },
+      "harapan_kesimpulan": {
+        "K03": 48.0
+      },
+      "harapan_fakta_antara": {}
+    },
+    {
+      "id": "U9",
+      "nama": "Cakupan K06 - ECU/ECM",
+      "masukan": {
+        "G09": 1.0,
+        "G14": 1.0
+      },
+      "harapan_kesimpulan": {
+        "K06": 60.0
+      },
+      "harapan_fakta_antara": {}
+    },
+    {
+      "id": "U10",
+      "nama": "Cakupan K08 - Koil pengapian",
+      "masukan": {
+        "G01": 0.8,
+        "G05": 0.8,
+        "G03": 0.8
+      },
+      "harapan_kesimpulan": {
+        "K08": 48.0
+      },
+      "harapan_fakta_antara": {}
+    },
+    {
+      "id": "U11",
+      "nama": "Gejala tidak memenuhi aturan apa pun (hanya G02)",
+      "masukan": {
+        "G02": 1.0
+      },
+      "harapan_kesimpulan": {},
+      "harapan_fakta_antara": {}
+    },
+    {
+      "id": "U12",
+      "nama": "Tanpa gejala (masukan kosong)",
+      "masukan": {},
+      "harapan_kesimpulan": {},
+      "harapan_fakta_antara": {}
+    }
+  ],
+  "masukan_tidak_valid": [
+    {
+      "nama": "kode non-gejala (K01) dikirim sebagai gejala",
+      "masukan": {
+        "K01": 1.0
+      }
+    },
+    {
+      "nama": "kode gejala tidak dikenal (G99)",
+      "masukan": {
+        "G99": 0.8
+      }
+    },
+    {
+      "nama": "CF di atas 1.0",
+      "masukan": {
+        "G03": 5
+      }
+    },
+    {
+      "nama": "CF negatif",
+      "masukan": {
+        "G03": -0.5
+      }
+    },
+    {
+      "nama": "CF berupa teks",
+      "masukan": {
+        "G03": "abc"
+      }
+    },
+    {
+      "nama": "CF berupa boolean",
+      "masukan": {
+        "G03": true
+      }
+    },
+    {
+      "nama": "masukan berupa daftar, bukan kamus",
+      "masukan": [
+        "G01",
+        "G02"
+      ]
+    }
+  ]
+}

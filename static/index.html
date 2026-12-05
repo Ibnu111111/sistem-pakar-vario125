@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Pakar Diagnosis Honda Vario 125 eSP PGM-FI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header Aplikasi -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <div class="brand-info">
+          <h1>Sistem Pakar Diagnosis Kerusakan Motor Injeksi</h1>
+          <p>Honda Vario 125 eSP PGM-FI (K60) | CBS & ISS Generasi 2015</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge success">Forward Chaining</span>
+        <span class="badge primary">Certainty Factor</span>
+        <span class="badge">18 Gejala</span>
+        <span class="badge">21 Aturan</span>
+        <span class="badge">9 Kerusakan</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigasi Tab -->
+  <div class="nav-tabs-wrapper no-print">
+    <nav class="nav-tabs">
+      <button type="button" class="tab-btn active" data-tab="konsultasi">
+        Konsultasi Diagnosis
+      </button>
+      <button type="button" class="tab-btn" data-tab="hasil">
+        Hasil Diagnosa
+      </button>
+      <button type="button" class="tab-btn" data-tab="skenario">
+        Uji Skenario Kasus
+      </button>
+      <button type="button" class="tab-btn" data-tab="kb">
+        Basis Pengetahuan
+      </button>
+      <button type="button" class="tab-btn" data-tab="tentang">
+        Metodologi & Rujukan
+      </button>
+    </nav>
+  </div>
+
+  <main class="main-container">
+
+    <!-- ==================== TAB 1: KONSULTASI DIAGNOSIS ==================== -->
+    <section id="tab-konsultasi" class="tab-content active">
+
+      <!-- Quick Scenario Bar -->
+      <div class="scenario-bar">
+        <h3>Uji Cepat Skenario Kerusakan (1-Klik):</h3>
+        <div class="scenario-buttons" id="scenario-buttons-container">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Filter & Mode Input -->
+      <div class="filter-row">
+        <input type="text" id="search-symptoms" placeholder="Cari gejala (misal: brebet, starter, aki, knalpot)..." class="search-input">
+        <div class="mode-toggle">
+          <button type="button" id="mode-pakar" class="mode-btn active" title="Pilih tingkat keyakinan 0.0 s/d 1.0">
+            Mode Nilai CF (Pakar)
+          </button>
+          <button type="button" id="mode-cepat" class="mode-btn" title="Pilih checklist cepat (CF 0.8)">
+            Mode Checklist Cepat
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Daftar Gejala -->
+      <div class="symptoms-grid" id="symptoms-container">
+        <!-- Diisi secara dinamis via JavaScript -->
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: HASIL DIAGNOSA ==================== -->
+    <section id="tab-hasil" class="tab-content">
+      <div id="results-content">
+        <div class="card" style="text-align: center; padding: 60px 20px;">
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--secondary); margin-bottom: 8px;">
+            Belum Ada Diagnosis yang Diproses
+          </h3>
+          <p style="color: var(--text-muted); margin-bottom: 20px;">
+            Silakan pilih gejala-gejala yang dirasakan pada motor Anda di tab Konsultasi terlebih dahulu.
+          </p>
+          <button class="btn btn-primary" onclick="switchTab('konsultasi')">
+            Pilih Gejala Sekarang &raquo;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: UJI SKENARIO ==================== -->
+    <section id="tab-skenario" class="tab-content">
+      <div class="card">
+        <h3 class="card-title">Uji Validasi Skenario Basis Pengetahuan</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.6;">
+          Fitur ini berguna untuk menguji dan memverifikasi kebenaran penalaran sistem pakar secara instan 
+          menggunakan kasus-kasus kerusakan riil sepeda motor Honda Vario 125 eSP PGM-FI.
+        </p>
+        <div id="scenarios-test-list">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: BASIS PENGETAHUAN ==================== -->
+    <section id="tab-kb" class="tab-content">
+      
+      <!-- Tabel Gejala -->
+      <div class="card">
+        <h3 class="card-title">Tabel Gejala Kerusakan (18 Gejala)</h3>
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 80px;">Kode</th>
+                <th>Nama Gejala Kerusakan</th>
+                <th>Dasar Rujukan / Buku Pedoman</th>
+              </tr>
+            </thead>
+            <tbody id="kb-gejala-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tabel Fakta Antara -->
+      <div class="card">
+        <h3 class="card-title">Tabel Fakta Perantara / Intermediate Facts (3 Fakta)</h3>
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 80px;">Kode</th>
+                <th>Deskripsi Fakta Perantara</th>
+              </tr>
+            </thead>
+            <tbody id="kb-antara-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tabel Kesimpulan / Diagnosa -->
+      <div class="card">
+        <h3 class="card-title">Tabel Diagnosa Kerusakan & Solusi (9 Kerusakan)</h3>
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 80px;">Kode</th>
+                <th style="width: 220px;">Jenis Kerusakan</th>
+                <th>Rekomendasi Solusi & Penanganan Servis</th>
+                <th>Komponen Katalog Suku Cadang (HGP)</th>
+              </tr>
+            </thead>
+            <tbody id="kb-kesimpulan-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tabel Aturan / Rules -->
+      <div class="card">
+        <h3 class="card-title">Tabel Aturan Inferensi / Rule Base (21 Aturan)</h3>
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 70px;">ID</th>
+                <th>Premis (JIKA)</th>
+                <th style="width: 90px;">Target</th>
+                <th style="width: 90px;">CF Pakar</th>
+                <th>Rujukan Acuan</th>
+              </tr>
+            </thead>
+            <tbody id="kb-aturan-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 5: TENTANG & METODOLOGI ==================== -->
+    <section id="tab-tentang" class="tab-content">
+      <div class="card">
+        <h3 class="card-title">Ruang Lingkup Sistem Pakar</h3>
+        <p style="color: #334155; line-height: 1.7; margin-bottom: 16px;">
+          Sistem Pakar ini dirancang khusus untuk mendiagnosis kerusakan sistem penginjeksian bahan bakar (PGM-FI),
+          sistem pengapian, sistem pengisian/kelistrikan mesin, serta sistem pendinginan cairan pada sepeda motor 
+          <strong>Honda Vario 125 eSP (Kode Bodi K60)</strong>, tipe Combi Brake System (CBS - ACB125CBFF) dan 
+          Idling Stop System (ISS - ACB125CBTF) generasi 2015.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Metodologi Penalaran & Formulasi Matematis</h3>
+        <div style="color: #334155; line-height: 1.8;">
+          <h4 style="font-size: 1rem; color: var(--secondary); margin-bottom: 6px;">1. Forward Chaining (Pelacakan Maju)</h4>
+          <p style="margin-bottom: 16px;">
+            Inferensi dimulai dari fakta-fakta gejala awal yang dimasukkan oleh pengguna, kemudian mencocokkannya 
+            dengan premis aturan (<code>JIKA premis MAKA kesimpulan</code>). Aturan yang seluruh premisnya terpenuhi 
+            akan aktif (<em>fire</em>), menghasilkan fakta perantara (<code>F01</code>, <code>F02</code>, <code>F03</code>) 
+            hingga mencapai kesimpulan kerusakan akhir (<code>K01</code> s/d <code>K09</code>).
+          </p>
+
+          <h4 style="font-size: 1rem; color: var(--secondary); margin-bottom: 6px;">2. Certainty Factor (Faktor Kepastian)</h4>
+          <p style="margin-bottom: 8px;">
+            Mengakomodasi ketidakpastian informasi pengguna dan derajat keyakinan pakar mekanik dengan rumus:
+          </p>
+          <ul style="padding-left: 24px; margin-bottom: 16px;">
+            <li><strong>CF Premis Majemuk (AND):</strong> <code>CF(Premis) = min(CF(G_1), CF(G_2), ..., CF(G_n))</code></li>
+            <li><strong>CF Tunggal Aturan:</strong> <code>CF(Aturan) = CF(Premis) &times; CF(Pakar)</code></li>
+            <li><strong>Kombinasi CF Sejenis:</strong> <code>CF_gabungan = CF_1 + CF_2 &times; (1 - CF_1)</code></li>
+          </ul>
+
+          <h4 style="font-size: 1rem; color: var(--secondary); margin-bottom: 6px;">3. Skala Konversi Istilah Pakar ke Nilai CF</h4>
+          <p style="margin-bottom: 8px;">Mengacu pada standar Firmansyah dkk. (2024):</p>
+          <table class="data-table" style="max-width: 500px; margin-bottom: 16px;">
+            <thead>
+              <tr><th>Istilah Keyakinan</th><th style="width: 120px;">Nilai CF</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pasti</td><td>1.0</td></tr>
+              <tr><td>Hampir Pasti</td><td>0.8</td></tr>
+              <tr><td>Kemungkinan Besar / Cukup Yakin</td><td>0.6</td></tr>
+              <tr><td>Mungkin</td><td>0.4</td></tr>
+              <tr><td>Tidak Tahu / Tidak Ada</td><td>0.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Dokumen & Literatur Acuan</h3>
+        <ul style="padding-left: 20px; line-height: 1.8; color: #334155; font-size: 0.9rem;">
+          <li><strong>S1:</strong> Selan, R. D., dkk. (2023). <em>Sistem Pakar Diagnosa Kerusakan Motor Matic Injection Menggunakan Metode Forward Chaining Berbasis Web</em>. SISINFO, 5(1), 16-22.</li>
+          <li><strong>S2:</strong> Firmansyah, T. N., dkk. (2024). <em>Penerapan Metode Dempster Shafer Sistem Pakar untuk Mendiagnosa Kerusakan Mesin Motor Injeksi</em>. JATI, 8(5), 10828-10835.</li>
+          <li><strong>S3:</strong> Sitorus, A. J. H., dkk. (2025). <em>Mendiagnosa Kerusakan Sistem Injeksi Sepeda Motor dengan Menggunakan Sistem Pakar Berbasis Komputer</em>. JPSK, 5(2).</li>
+          <li><strong>S4:</strong> Darmawan, R. M., & Warju (2014). <em>Rancang Bangun Trainer Sistem Kelistrikan Honda Supra X 125 PGM-FI</em>. JRM, 3(2), 20-29.</li>
+          <li><strong>S7:</strong> AHM / Honda Motor Co., Ltd. (2018). <em>Buku Pedoman Pemilik Honda Vario 125</em> (Kode: 00X3H-K60-B600), Mengatasi Masalah hal. 93-104.</li>
+          <li><strong>S10:</strong> Honda Motor Co., Ltd. (2014). <em>Katalog Suku Cadang Honda Vario 125 eSP (K60) PGM-FI ACB125 CBS/ISS</em>, Edisi 20 November 2014.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="bottom-bar no-print">
+    <div class="bottom-container">
+      <div class="selection-summary">
+        <span id="selected-count">0 Gejala Terpilih</span>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-outline" id="btn-reset">
+          Reset Pilihan
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-diagnose" disabled style="opacity: 0.5;">
+          Mulai Analisis Kerusakan &raquo;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p style="max-width: 1100px; margin: 0 auto; padding: 0 24px 90px; font-size: 0.8rem; color: #64748b;">
+    <strong>Catatan:</strong> aplikasi ini bersifat edukatif dan memberi dugaan awal berbasis aturan.
+    Hasilnya bukan pengganti pemeriksaan teknisi atau manual servis resmi; terapkan langkah keselamatan saat memeriksa kendaraan.
+  </p>
+
+  <!-- Scripts -->
+  <script src="js/kb_data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
